@@ -1,6 +1,6 @@
 package karts;
 
-abstract class Kart{
+public abstract class Kart{
     private int numero;
     private Tipo tipo;
 	private Estado estado;
