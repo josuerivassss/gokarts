@@ -1,15 +1,11 @@
 package karts;
 
 public class KartInfantil extends Kart{
-	private double precio;
 	private static final double PRECIO_INFANTIL = 200;
-	
-	public KartInfantil(int numero, Tipo tipo, Estado estado, doble precio){
-		super(numero, tipo, estado);
-		this.precio = PRECIO_INFANTIL;
+	public KartInfantil(int numero){
+		super(numero, Tipo.KartInfantil);
 	}	
-  
 	public double getPrecio(){
-		return precio;
+		return PRECIO_INFANTIL;
 	}
 }
