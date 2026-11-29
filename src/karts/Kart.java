@@ -25,5 +25,5 @@ public abstract class Kart{
         this.estado = estado;
     }
     
-    abstract double getPrecio();
+    public abstract double getPrecio();
 }
