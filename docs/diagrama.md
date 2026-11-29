@@ -81,6 +81,7 @@ classDiagram
             +costoSinDescuento() double
             +costo() double
             +static getRentas() int
+            +static resetRentas() void
         }
         class Recibo {
             +generar(Renta renta) String
