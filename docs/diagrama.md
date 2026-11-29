@@ -78,6 +78,7 @@ classDiagram
             +agregarKart(Kart kart, int horas) void
             +getCliente() Cliente
             +getDetalles() List~DetalleRenta~
+            +costoSinDescuento() double
             +costo() double
             +static getRentas() int
         }
