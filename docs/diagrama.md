@@ -32,14 +32,14 @@ classDiagram
         }
         class Tipo {
             <<enumeration>>
-            INFANTIL
-            ADULTO
-            DOBLE
+            KartInfantil
+            KartAdulto
+            KartDoble
         }
         class Estado {
             <<enumeration>>
-            LIBRE
-            USO
+            Disponible
+            Ocupado
         }
     }
     namespace usuarios {
