@@ -14,9 +14,9 @@ public class KartsTest{
 	@Before
 	public void setUp(){
 		//Given
-		infantil = new KartInfantil(1, Tipo.KartInfantil);
-		adulto = new KartAdulto(1, Tipo.KartAdulto);
-		doble = new KartDoble(1, Tipo.KartDoble);
+		infantil = new KartInfantil(1);
+		adulto = new KartAdulto(1);
+		doble = new KartDoble(1);
 	}
 	@After
 	public void tearDown(){
