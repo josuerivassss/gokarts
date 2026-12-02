@@ -71,6 +71,8 @@ classDiagram
             +subtotal() double
         }
         class Renta {
+            -static final int MIN_KARTS
+            -static final int MAX_KARTS
             -Cliente cliente
             -List~DetalleRenta~ detalles
             -static int rentas
@@ -78,6 +80,7 @@ classDiagram
             +agregarKart(Kart kart, int horas) void
             +getCliente() Cliente
             +getDetalles() List~DetalleRenta~
+            -validarMinimoKarts() void
             +costoSinDescuento() double
             +costo() double
             +static getRentas() int
@@ -92,10 +95,13 @@ classDiagram
     Kart <|-- KartDoble
     Cliente <|.. Visitante
     Cliente <|.. Socio
+    Kart "1" --> "1" Tipo
+    Kart "1" --> "1" Estado
     Renta "1" *-- "1..3" DetalleRenta
     DetalleRenta "0..*" --> "1" Kart
     Renta "0..*" --> "1" Cliente
+    Renta ..> Kart
+    Renta ..> Estado
     Recibo ..> Renta
-    Kart ..> Tipo
-    Kart ..> Estado
+    Recibo ..> Cliente
 ```

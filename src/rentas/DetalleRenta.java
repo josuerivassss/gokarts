@@ -11,7 +11,7 @@ public class DetalleRenta {
         this.horas = horas;
     }
 
-    public Kart geKart() {
+    public Kart getKart() {
         return kart;
     }
 
