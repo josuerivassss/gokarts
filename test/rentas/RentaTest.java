@@ -71,8 +71,8 @@ public class RentaTest {
         Renta rentaSocio = new Renta(socio);
 
         // Then
-        assertThrows(IllegalStateException.class, () -> rentaVisitante.agregarKart(kartAdulto, horasMaximasVisitante + 1));
-        assertThrows(IllegalStateException.class, () -> rentaSocio.agregarKart(kartAdulto, horasMaximasSocio + 1));
+        assertThrows(IllegalArgumentException.class, () -> rentaVisitante.agregarKart(kartAdulto, horasMaximasVisitante + 1));
+        assertThrows(IllegalArgumentException.class, () -> rentaSocio.agregarKart(kartAdulto, horasMaximasSocio + 1));
     }
 
     @Test 
@@ -83,7 +83,7 @@ public class RentaTest {
         // When
         renta.agregarKart(kartAdulto, 1);
 
-        // When
+        // Then
         assertThrows(IllegalStateException.class, () -> renta.agregarKart(kartAdulto, 1));
     }
 
@@ -137,5 +137,21 @@ public class RentaTest {
 
         // Then
         assertEquals(((1 * kartAdulto.getPrecio()) + (1 * kartDoble.getPrecio())) * (1 - visitante.getDescuento()), renta.costo(), 0.001);
+    }
+
+    @Test 
+    public void testGetterDetallesRetornaCopia() {
+        // Given
+        Renta renta = new Renta(visitante);
+        renta.agregarKart(kartAdulto, 1);
+
+        // When
+        int sizeDetalles = renta.getDetalles().size();
+        renta.getDetalles().add(new DetalleRenta(kartDoble, 1));
+        int sizeDetallesDespues = renta.getDetalles().size();
+
+        // Then
+        assertEquals(1, sizeDetalles);
+        assertEquals(1, sizeDetallesDespues);
     }
 }

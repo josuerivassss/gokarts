@@ -5,7 +5,7 @@ public class Recibo {
         return "RECIBO SOLICITADO: \n" +
         "TOTAL DE KARTS: " + renta.getDetalles().size() + "\n" +
         "SUBTOTAL: $" + renta.costoSinDescuento() + "\n" +
-        "DESCUENTO APLICADO:" + renta.getCliente().getDescuento() * 100 + "\n" +
+        "DESCUENTO APLICADO:" + renta.getCliente().getDescuento() * 100 + " %" + "\n" +
         "COSTO FINAL:" + renta.costo();
     }
 }
